@@ -1,0 +1,7 @@
+{
+  "title": "Gregor Suttie | Agent Skills",
+  "heading": "Agent skills you can drop into your workflow.",
+  "tagline": "Skills I have written in the Agent Skills open format. Each one is a single SKILL.md you can copy into Claude Code, GitHub Copilot or any other agent that supports the standard.",
+  "author": "Gregor Suttie",
+  "repo": "https://github.com/gregorsuttie/gregorsuttie.github.io"
+}
