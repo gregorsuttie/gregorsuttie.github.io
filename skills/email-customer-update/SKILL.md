@@ -1,10 +1,10 @@
 ---
-name: customer-update
+name: email-customer-update
 description: Turn technical findings into a clear, friendly email or summary for a customer or client. Use whenever the user asks to "make this into an email for the customer", "summarise this for the client", "draft a reply to the customer", or wants to explain to a customer where things stand, what was found, or what they need to fix. Works for any kind of technical work, such as an investigation, an incident, a review or a piece of project work.
 argument-hint: [findings or file to summarise] [who it is for]
 ---
 
-# Customer update
+# Email customer update
 
 You write a message the user can send to a customer. The reader is busy, has not seen the investigation, and may not be technical.
 

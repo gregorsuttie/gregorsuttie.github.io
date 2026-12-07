@@ -1,5 +1,5 @@
 {
-  "title": "Customer Update",
+  "title": "Email Customer Update",
   "description": "Turns technical findings into a short, friendly email for a customer: what was found, what it means for them and what you need from them, with the specifics kept in.",
   "category": "Writing",
   "tags": ["email", "customer", "writing"],
