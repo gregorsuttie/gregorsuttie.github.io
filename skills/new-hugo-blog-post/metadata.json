@@ -1,0 +1,17 @@
+{
+  "title": "New Hugo Blog Post",
+  "description": "Turns a one-line idea and an optional hero image into a finished post for a Hugo blog. Learns the layout, front matter and voice from existing posts, checks facts and code, and runs a checklist so it reads like a person wrote it.",
+  "category": "Writing",
+  "tags": [
+    "hugo",
+    "blogging",
+    "writing",
+    "content"
+  ],
+  "level": "beginner",
+  "version": "2.0.0",
+  "platforms": [
+    "Claude Code",
+    "GitHub Copilot"
+  ]
+}

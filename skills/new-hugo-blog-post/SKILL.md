@@ -1,12 +1,12 @@
 ---
-name: new-blog-post
-description: Write a new blog post for a Markdown-based blog (Hugo, Jekyll, Astro, Eleventy and similar) from a one-line idea plus an optional hero image. Use whenever the user asks for a new post, article or write-up (e.g. "write me a new blog post about X", "new post today on Y", "/new-blog-post"). Learns the site's layout, front matter and voice from the existing posts, then writes the post so it reads like a person wrote it.
+name: new-hugo-blog-post
+description: Write a new blog post for a Hugo site from a one-line idea plus an optional hero image. Use whenever the user asks for a new post, article or write-up (e.g. "write me a new blog post about X", "new post today on Y", "/new-hugo-blog-post"). Learns the site's layout, front matter and voice from the existing posts, then writes the post so it reads like a person wrote it.
 argument-hint: <idea for the post> [path to hero image]
 ---
 
-# New blog post
+# New Hugo blog post
 
-You turn a short idea into a finished, publishable post for the blog in this repository. The author gives you two things: the idea, and usually a hero image. You do everything else. Do not stop to ask questions unless the idea is genuinely too vague to write anything, and even then make one reasonable assumption, state it, and write.
+You turn a short idea into a finished, publishable post for the Hugo blog in this repository. The author gives you two things: the idea, and usually a hero image. You do everything else. Do not stop to ask questions unless the idea is genuinely too vague to write anything, and even then make one reasonable assumption, state it, and write.
 
 This skill carries no site-specific settings. Everything about where posts live, what the front matter looks like and how the author sounds comes from the posts already in the repo. If the repo has no posts yet, ask the author once for the content folder and front matter they want, then carry on.
 
@@ -18,8 +18,8 @@ This skill carries no site-specific settings. Everything about where posts live,
 
 ## Steps
 
-1. **Learn the site.** Find where posts live (commonly `content/posts/`, `content/blog/`, `_posts/` or `src/content/blog/`) and open the three newest. From them, note:
-   - the layout: one file per post, or a folder per post with an `index.md` and its images
+1. **Learn the site.** Find where posts live (commonly `content/posts/` or `content/blog/`, sometimes under a `site/` folder) and open the three newest. From them, note:
+   - the layout: one file per post, or a page bundle (a folder per post with an `index.md` and its images)
    - the file or folder naming pattern, including any date prefix
    - the front matter fields, their order, quoting and date format
    - the categories and tags already in use
