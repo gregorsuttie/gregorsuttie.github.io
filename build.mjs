@@ -93,8 +93,10 @@ const HUES = [190, 228, 158, 38, 355, 275, 20, 320];
 const hash = (text) => [...text].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7);
 const hueOf = (s) => (Number.isFinite(s.hue) ? s.hue : HUES[hash(s.category) % HUES.length]);
 
-// A skill's own cover image if it has one, otherwise the shared default.
-const coverSrc = (s, base) => (s.cover ? `${base}skills/${s.slug}/${s.cover}` : `${base}default-cover.svg`);
+// A skill's own cover image if it has one. Otherwise Azure skills (an "azure" tag or an
+// "Azure ..." category) get the shared Azure cover, and everything else the shared default.
+const isAzure = (s) => /^azure/i.test(s.category) || s.tags.some((t) => /^azure$/i.test(t));
+const coverSrc = (s, base) => (s.cover ? `${base}skills/${s.slug}/${s.cover}` : `${base}${isAzure(s) ? 'azure-cover.svg' : 'default-cover.svg'}`);
 const details = (s) => `<p class="meta"><span class="pill">${esc(s.category)}</span>${
   [s.level && titleCase(s.level), s.version && `v${s.version}`].filter(Boolean).map((d) => `<span>${esc(d)}</span>`).join('')}</p>`;
 const tagPills = (s) => s.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('');

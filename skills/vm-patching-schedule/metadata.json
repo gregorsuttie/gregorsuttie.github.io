@@ -1,0 +1,13 @@
+{
+  "title": "VM Patching Schedule",
+  "description": "Reports the patching schedule for any number of Azure VMs in one table: maintenance configuration, window, time zone and reboot setting, plus the VMs with no schedule.",
+  "category": "Azure Operations",
+  "tags": ["azure", "virtual-machines", "patching", "update-manager"],
+  "level": "intermediate",
+  "version": "1.0.0",
+  "platforms": [
+    "Claude Code",
+    "GitHub Copilot"
+  ],
+  "hue": 158
+}

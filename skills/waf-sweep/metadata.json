@@ -1,0 +1,13 @@
+{
+  "title": "WAF Sweep",
+  "description": "Reviews Azure Front Door WAF logs and reports what needs an exclusion, what needs a block, whether your last change worked and whether a policy is ready for Prevention mode.",
+  "category": "Azure Security",
+  "tags": ["azure", "waf", "front-door", "kql"],
+  "level": "intermediate",
+  "version": "1.0.0",
+  "platforms": [
+    "Claude Code",
+    "GitHub Copilot"
+  ],
+  "hue": 0
+}

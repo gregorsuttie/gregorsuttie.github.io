@@ -1,0 +1,13 @@
+{
+  "title": "Save Findings",
+  "description": "Saves the findings from the current conversation to a markdown file in a consistent layout, with scope, evidence and next steps. Appends a dated section if the file exists.",
+  "category": "Documentation",
+  "tags": ["documentation", "markdown", "reporting"],
+  "level": "beginner",
+  "version": "1.0.0",
+  "platforms": [
+    "Claude Code",
+    "GitHub Copilot"
+  ],
+  "hue": 38
+}

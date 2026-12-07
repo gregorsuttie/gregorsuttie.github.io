@@ -38,6 +38,6 @@ Edit `site.json` for the title, heading, tagline and GitHub link. Styles are in 
 
 ## Card image and colour
 
-Each card shows a cover image. To give a skill its own, put a file named `cover.svg`, `cover.png`, `cover.jpg` or `cover.webp` in the skill's folder. A 16:9 image of about 1280 x 720 works best. Skills without one use `assets/default-cover.svg`.
+Each card shows a cover image. To give a skill its own, put a file named `cover.svg`, `cover.png`, `cover.jpg` or `cover.webp` in the skill's folder. A 16:9 image of about 1280 x 720 works best. Skills without one use `assets/azure-cover.svg` if they are Azure skills (an `azure` tag, or a category starting with "Azure"), and `assets/default-cover.svg` otherwise.
 
 Each category also gets an accent colour for its label automatically. To choose it for one skill, add `"hue"` to its `metadata.json`: a number from 0 to 360 (0 red, 38 gold, 158 green, 190 teal, 228 blue, 275 purple).
