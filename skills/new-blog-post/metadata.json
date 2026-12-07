@@ -1,9 +1,9 @@
 {
   "title": "New Blog Post",
-  "description": "Turns a one-line idea and a hero image into a finished Hugo blog post: checks facts and code, writes in a first-person voice, and runs a checklist so it reads like a person wrote it.",
+  "description": "Turns a one-line idea and an optional hero image into a finished post for any Markdown-based blog. Learns the layout, front matter and voice from existing posts, checks facts and code, and runs a checklist so it reads like a person wrote it.",
   "category": "Writing",
-  "tags": ["blogging", "hugo", "writing", "content"],
+  "tags": ["blogging", "writing", "content", "hugo", "jekyll", "astro"],
   "level": "beginner",
-  "version": "1.0.0",
-  "platforms": ["Claude Code"]
+  "version": "2.0.0",
+  "platforms": ["Claude Code", "GitHub Copilot"]
 }
