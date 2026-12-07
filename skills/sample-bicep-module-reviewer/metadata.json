@@ -1,8 +1,0 @@
-{
-  "title": "Bicep Module Reviewer (sample)",
-  "category": "Infrastructure as Code",
-  "tags": ["bicep", "azure", "review"],
-  "level": "intermediate",
-  "version": "1.0.0",
-  "platforms": ["Claude Code", "GitHub Copilot"]
-}
