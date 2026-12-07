@@ -46,7 +46,7 @@ function loadSkills() {
       version: meta.version || '',
       platforms: meta.platforms || [],
       hue: meta.hue,
-      icon: meta.icon,
+      cover: ['svg', 'png', 'jpg', 'jpeg', 'webp'].map((e) => `cover.${e}`).find((f) => existsSync(join(folder, f))),
       source,
     });
   }
@@ -62,6 +62,7 @@ function page({ title, base, body }) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(site.tagline)}">
 <link rel="stylesheet" href="${base}styles.css">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
 </head>
 <body>
 <header class="top">
@@ -69,6 +70,7 @@ function page({ title, base, body }) {
   <nav>
     <a href="${base}">Catalog</a>
     ${site.repo ? `<a href="${esc(site.repo)}">GitHub</a>` : ''}
+    <button id="theme" class="theme" type="button"></button>
   </nav>
 </header>
 <main>
@@ -84,29 +86,13 @@ ${body}
 `;
 }
 
-// Each category gets a banner colour from this list of hues; a skill can override it with "hue" in metadata.json.
+// Each category gets an accent colour from this list of hues; a skill can override it with "hue" in metadata.json.
 const HUES = [190, 228, 158, 38, 355, 275, 20, 320];
 const hash = (text) => [...text].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7);
 const hueOf = (s) => (Number.isFinite(s.hue) ? s.hue : HUES[hash(s.category) % HUES.length]);
 
-// Banner icons; pick one with "icon" in metadata.json, otherwise the category decides.
-const ICONS = {
-  pen: '<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',
-  hexagon: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/>',
-  chart: '<path d="M3 17l5-6 4 4 4-7 5 5"/><path d="M3 21h18"/>',
-  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
-  cloud: '<path d="M7 18a4 4 0 0 1 0-8 5.5 5.5 0 0 1 10.5 1.5A3.3 3.3 0 0 1 17 18z"/>',
-  code: '<path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13.5 5l-3 14"/>',
-  box: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16"/><path d="M10 10v9"/>',
-};
-const iconOf = (s) => {
-  const names = Object.keys(ICONS);
-  return ICONS[s.icon] || ICONS[names[hash(s.category) % names.length]];
-};
-const banner = (s, tag) => `<div class="banner">
-    <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true">${iconOf(s)}</svg></span>
-    <${tag}>${esc(s.title)}</${tag}>
-  </div>`;
+// A skill's own cover image if it has one, otherwise the shared default.
+const coverSrc = (s, base) => (s.cover ? `${base}skills/${s.slug}/${s.cover}` : `${base}default-cover.svg`);
 const details = (s) => `<p class="meta"><span class="pill">${esc(s.category)}</span>${
   [s.level && titleCase(s.level), s.version && `v${s.version}`].filter(Boolean).map((d) => `<span>${esc(d)}</span>`).join('')}</p>`;
 const tagPills = (s) => s.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('');
@@ -114,9 +100,10 @@ const tagPills = (s) => s.tags.map((t) => `<span class="tag">${esc(t)}</span>`).
 function card(s, base) {
   const search = [s.title, s.description, s.category, ...s.tags].join(' ').toLowerCase();
   return `<a class="card" href="${base}skills/${s.slug}/" data-category="${esc(s.category)}" data-search="${esc(search)}" style="--h:${hueOf(s)}">
-  ${banner(s, 'h3')}
+  <img class="cover" src="${coverSrc(s, base)}" alt="" loading="lazy" width="640" height="360">
   <div class="body">
     ${details(s)}
+    <h3>${esc(s.title)}</h3>
     <p>${esc(s.description)}</p>
     <div class="tags">${tagPills(s)}</div>
   </div>
@@ -152,11 +139,14 @@ function skillPage(s) {
     base: '../../',
     body: `<p class="crumbs"><a href="../../">Catalog</a> / ${esc(s.category)} / ${esc(s.title)}</p>
 <div class="skill-head" style="--h:${hueOf(s)}">
-  ${banner(s, 'h1')}
-  ${details(s)}
+  <div>
+    ${details(s)}
+    <h1>${esc(s.title)}</h1>
+    <p class="lede">${esc(s.description)}</p>
+    <div class="tags">${tagPills(s)}</div>
+  </div>
+  <img class="cover" src="${coverSrc(s, '../../')}" alt="" width="640" height="360">
 </div>
-<p class="lede">${esc(s.description)}</p>
-<div class="tags">${tagPills(s)}</div>
 
 <h2>Install</h2>
 <p>Save the file below as <code>SKILL.md</code> in a folder named <code>${esc(s.slug)}</code> inside your skills directory, for example <code>.claude/skills/${esc(s.slug)}/</code> for Claude Code or <code>.github/skills/${esc(s.slug)}/</code> for GitHub Copilot.</p>
@@ -183,18 +173,19 @@ function build() {
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, 'index.html'), skillPage(s));
     writeFileSync(join(dir, 'SKILL.md'), s.source);
+    if (s.cover) cpSync(join(root, 'skills', s.slug, s.cover), join(dir, s.cover));
   }
   console.log(`Built ${skills.length} skill(s) into dist/`);
 }
 
 function serve(port = 4000) {
-  const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.md': 'text/plain' };
+  const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.md': 'text/plain', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp' };
   createServer((req, res) => {
     let path = join(out, decodeURIComponent(req.url.split('?')[0]));
     if (!path.startsWith(out)) { res.writeHead(403).end(); return; }
     if (existsSync(path) && statSync(path).isDirectory()) path = join(path, 'index.html');
     if (!existsSync(path)) { res.writeHead(404).end('Not found'); return; }
-    res.writeHead(200, { 'Content-Type': `${types[extname(path)] || 'application/octet-stream'}; charset=utf-8` });
+    res.writeHead(200, { 'Content-Type': types[extname(path)] || 'application/octet-stream' });
     res.end(readFileSync(path));
   }).listen(port, () => console.log(`Preview at http://localhost:${port}`));
 }

@@ -36,3 +36,14 @@ for (const button of document.querySelectorAll('.copy')) {
     setTimeout(() => { button.textContent = 'Copy'; }, 1500);
   });
 }
+
+// Light / dark switch. The choice is remembered; until one is made the site follows the device setting.
+const themeButton = document.getElementById('theme');
+const showTheme = () => { themeButton.textContent = document.documentElement.dataset.theme === 'dark' ? 'Light mode' : 'Dark mode'; };
+themeButton.addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem('theme', next);
+  showTheme();
+});
+showTheme();
