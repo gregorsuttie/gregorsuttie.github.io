@@ -45,6 +45,8 @@ function loadSkills() {
       level: meta.level || '',
       version: meta.version || '',
       platforms: meta.platforms || [],
+      hue: meta.hue,
+      icon: meta.icon,
       source,
     });
   }
@@ -82,16 +84,42 @@ ${body}
 `;
 }
 
-const metaLine = (s) => [s.category, s.level, s.version && `v${s.version}`].filter(Boolean).map(esc).join(' &middot; ');
+// Each category gets a banner colour from this list of hues; a skill can override it with "hue" in metadata.json.
+const HUES = [190, 228, 158, 38, 355, 275, 20, 320];
+const hash = (text) => [...text].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7);
+const hueOf = (s) => (Number.isFinite(s.hue) ? s.hue : HUES[hash(s.category) % HUES.length]);
+
+// Banner icons; pick one with "icon" in metadata.json, otherwise the category decides.
+const ICONS = {
+  pen: '<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',
+  hexagon: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/>',
+  chart: '<path d="M3 17l5-6 4 4 4-7 5 5"/><path d="M3 21h18"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+  cloud: '<path d="M7 18a4 4 0 0 1 0-8 5.5 5.5 0 0 1 10.5 1.5A3.3 3.3 0 0 1 17 18z"/>',
+  code: '<path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13.5 5l-3 14"/>',
+  box: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16"/><path d="M10 10v9"/>',
+};
+const iconOf = (s) => {
+  const names = Object.keys(ICONS);
+  return ICONS[s.icon] || ICONS[names[hash(s.category) % names.length]];
+};
+const banner = (s, tag) => `<div class="banner">
+    <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true">${iconOf(s)}</svg></span>
+    <${tag}>${esc(s.title)}</${tag}>
+  </div>`;
+const details = (s) => `<p class="meta"><span class="pill">${esc(s.category)}</span>${
+  [s.level && titleCase(s.level), s.version && `v${s.version}`].filter(Boolean).map((d) => `<span>${esc(d)}</span>`).join('')}</p>`;
 const tagPills = (s) => s.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('');
 
 function card(s, base) {
   const search = [s.title, s.description, s.category, ...s.tags].join(' ').toLowerCase();
-  return `<a class="card" href="${base}skills/${s.slug}/" data-category="${esc(s.category)}" data-search="${esc(search)}">
-  <p class="meta">${metaLine(s)}</p>
-  <h3>${esc(s.title)}</h3>
-  <p>${esc(s.description)}</p>
-  <div class="tags">${tagPills(s)}</div>
+  return `<a class="card" href="${base}skills/${s.slug}/" data-category="${esc(s.category)}" data-search="${esc(search)}" style="--h:${hueOf(s)}">
+  ${banner(s, 'h3')}
+  <div class="body">
+    ${details(s)}
+    <p>${esc(s.description)}</p>
+    <div class="tags">${tagPills(s)}</div>
+  </div>
 </a>`;
 }
 
@@ -123,8 +151,10 @@ function skillPage(s) {
     title: `${s.title} | ${site.title}`,
     base: '../../',
     body: `<p class="crumbs"><a href="../../">Catalog</a> / ${esc(s.category)} / ${esc(s.title)}</p>
-<h1>${esc(s.title)}</h1>
-<p class="meta">${metaLine(s)}</p>
+<div class="skill-head" style="--h:${hueOf(s)}">
+  ${banner(s, 'h1')}
+  ${details(s)}
+</div>
 <p class="lede">${esc(s.description)}</p>
 <div class="tags">${tagPills(s)}</div>
 

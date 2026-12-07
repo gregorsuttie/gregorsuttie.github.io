@@ -35,3 +35,10 @@ Then open http://localhost:4000. Node 20 or later is needed; there is nothing to
 ## Change the site text
 
 Edit `site.json` for the title, heading, tagline and GitHub link. Styles are in `assets/styles.css`.
+
+## Card colour and icon
+
+Each category gets its own banner colour and icon automatically. To choose them for one skill, add these to its `metadata.json`:
+
+- `"hue"`: a colour as a number from 0 to 360 (0 red, 38 gold, 158 green, 190 teal, 228 blue, 275 purple).
+- `"icon"`: one of `pen`, `hexagon`, `chart`, `shield`, `cloud`, `code`, `box`.

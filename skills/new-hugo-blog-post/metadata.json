@@ -13,5 +13,7 @@
   "platforms": [
     "Claude Code",
     "GitHub Copilot"
-  ]
+  ],
+  "hue": 190,
+  "icon": "pen"
 }
