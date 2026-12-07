@@ -10,6 +10,8 @@ const root = dirname(fileURLToPath(import.meta.url));
 const out = join(root, 'dist');
 const site = JSON.parse(readFileSync(join(root, 'site.json'), 'utf8'));
 
+// Added to the stylesheet and script links so browsers fetch the new files after each deploy.
+const stamp = Date.now().toString(36);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const titleCase = (slug) => slug.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
 
@@ -61,7 +63,7 @@ function page({ title, base, body }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(site.tagline)}">
-<link rel="stylesheet" href="${base}styles.css">
+<link rel="stylesheet" href="${base}styles.css?v=${stamp}">
 <script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
 </head>
 <body>
@@ -80,7 +82,7 @@ ${body}
   <span>&copy; ${new Date().getFullYear()} ${esc(site.author)}</span>
   ${site.repo ? `<a href="${esc(site.repo)}/issues/new">Report an issue</a>` : ''}
 </footer>
-<script src="${base}app.js"></script>
+<script src="${base}app.js?v=${stamp}"></script>
 </body>
 </html>
 `;
