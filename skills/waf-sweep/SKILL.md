@@ -1,7 +1,7 @@
 ---
 name: waf-sweep
 description: Review Azure Front Door WAF logs and report what needs an exclusion, what needs a block, and whether earlier changes worked. Use whenever the user asks to "check the WAF logs", "do the usual sweep", "see if anything needs added to the WAF", asks why a URL or request is being blocked, or asks whether a WAF policy is ready to move from Detection to Prevention mode.
-argument-hint: [subscription name or ID] [WAF policy name, or "all"] [time window, e.g. 7d] [url or IP to explain]
+argument-hint: '[subscription name or ID] [WAF policy name, or "all"] [time window, e.g. 7d] [url or IP to explain]'
 ---
 
 # WAF sweep
