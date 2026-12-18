@@ -1,0 +1,13 @@
+{
+  "title": "Create GitHub Issues",
+  "description": "Breaks a plan, spec or conversation into small, independently deliverable GitHub issues, each stating what blocks it, then creates them in the repo you name once you approve the breakdown.",
+  "category": "Planning",
+  "tags": ["github", "issues", "planning"],
+  "level": "beginner",
+  "version": "1.0.0",
+  "platforms": [
+    "Claude Code",
+    "GitHub Copilot"
+  ],
+  "hue": 228
+}
